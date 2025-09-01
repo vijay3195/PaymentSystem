@@ -21,16 +21,14 @@ private object Routes {
 fun PaymentsNavHost(modifier: Modifier) {
     val nav = rememberNavController()
     NavHost(navController = nav, startDestination = "payment/domestic", modifier = modifier) {
-        composable(
-            route = Routes.Payment,
-            arguments = listOf(navArgument("mode") { type = NavType.StringType })
-        ) {
+        composable(route = Routes.Payment, arguments = listOf(navArgument("mode") { type = NavType.StringType }))
+        {
             val modeArg = it.arguments?.getString("mode") ?: "domestic"
-            val vm: PaymentViewModel = hiltViewModel()
-            val type = if (modeArg.equals(
-                    "international", true
-                )
+
+            val type = if (modeArg.equals("international", true)
             ) TransferType.International else TransferType.Domestic
+
+            val vm: PaymentViewModel = hiltViewModel()
             PaymentScreen(type = type, viewModel = vm)
         }
     }
